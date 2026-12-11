@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055325-DE99-NoisyVoterDistinguishabilityAtEveryNoiseLevel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix two rooted graphs $(G_1,u_1)$ and $(G_2,u_2)$ as in the assumptions. For a common noise parameter $\\varepsilon\\in(0,1)$, write $\\mathbb P_{j,\\varepsilon}$ for the law of the noisy voter model on $G_j$ and $X_i^{(j,\\varepsilon)}$ for the opinion observed at $u_j$ at time $i$.\n\nThe pair is distinguishable at $\\varepsilon$ if there are tests $\\phi_t:\\{0,1\\}^{t+1}\\to\\{0,1\\}$ depending on the full observation histories through time $t$, with output $1$ selecting the first graph, such that\n$$\n\\begin{aligned}\n\\mathbb P_{1,\\varepsilon}\\bigl(\\phi_t(X_0^{(1,\\varepsilon)},\\ldots,X_t^{(1,\\varepsilon)})=1\\bigr)&\\longrightarrow 1,\\\\\n\\mathbb P_{2,\\varepsilon}\\bigl(\\phi_t(X_0^{(2,\\varepsilon)},\\ldots,X_t^{(2,\\varepsilon)})=1\\bigr)&\\longrightarrow 0\n\\end{aligned}\n\\qquad\\text{as }t\\to\\infty.\n$$\n\nIf this pair is distinguishable at some $\\varepsilon_0\\in(0,1)$, must the same pair be distinguishable at every $\\varepsilon\\in(0,1)$? The sequence of tests may depend on the pair and on $\\varepsilon$.",
+          "title": "Does noisy voter distinguishability at one noise level imply distinguishability at every level?",
+          "value": "The proposition asks whether changing the common noise level within the open unit interval can change whether two fixed rooted graphs can be distinguished from the full sequences observed at their roots."
+        },
+        "zh": {
+          "statement": "固定满足下述假设的两个有根图 $(G_1,u_1)$ 和 $(G_2,u_2)$。对两图使用同一个噪声参数 $\\varepsilon\\in(0,1)$。记 $\\mathbb P_{j,\\varepsilon}$ 为 $G_j$ 上带噪声投票模型的概率律，记 $X_i^{(j,\\varepsilon)}$ 为时刻 $i$ 在根 $u_j$ 处观测到的意见。\n\n若存在检验序列 $\\phi_t:\\{0,1\\}^{t+1}\\to\\{0,1\\}$，每个检验可使用截至时刻 $t$ 的完整观测，且输出 $1$ 表示选择第一张图，并满足\n$$\n\\begin{aligned}\n\\mathbb P_{1,\\varepsilon}\\bigl(\\phi_t(X_0^{(1,\\varepsilon)},\\ldots,X_t^{(1,\\varepsilon)})=1\\bigr)&\\longrightarrow 1,\\\\\n\\mathbb P_{2,\\varepsilon}\\bigl(\\phi_t(X_0^{(2,\\varepsilon)},\\ldots,X_t^{(2,\\varepsilon)})=1\\bigr)&\\longrightarrow 0\n\\end{aligned}\n\\qquad(t\\to\\infty),\n$$\n则称该图对在 $\\varepsilon$ 下可区分。\n\n若这对有根图在某个 $\\varepsilon_0\\in(0,1)$ 下可区分，那么同一对有根图是否在每个 $\\varepsilon\\in(0,1)$ 下均可区分？检验序列可依赖于图对和 $\\varepsilon$。",
+          "title": "在一种噪声水平下可区分的图对，在所有噪声水平下都可区分吗？",
+          "value": "本命题询问，在零与一之间改变两图共用的噪声水平，是否可能改变一对固定有根图由根处完整观测序列确定的渐近可区分性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Hagai Helman Tov",
+          "Maksim Zhukovskii"
+        ],
+        "locator": "Section Seven, subsection One, the question about changing the noise level on page thirty-three of the second arXiv version. The model and the definition of distinguishability are in Section One on page two.",
+        "path": "README.md",
+        "prior_credit": "Benjamini, Helman Tov and Zhukovskii posed the question in their discussion of the noisy voter model.",
+        "revision": "4246f0b4efa83cb574e92712b70475a07f0a02c2",
+        "sha256": "d13ac4a297c6528e2fd6fbf3ad585022c5c093f59a1819d2542619414b1686f7"
+      },
+      "state": "preparing",
+      "target_digest": "a4b243ee695fb7d3d7a5848a2aa6957666a987e7f133d8b5c00da742e517af84"
+    }
+  }
 }
