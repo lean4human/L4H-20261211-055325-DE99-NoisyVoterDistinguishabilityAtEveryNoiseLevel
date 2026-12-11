@@ -24,6 +24,30 @@
           "value": "本命题询问，在零与一之间改变两图共用的噪声水平，是否可能改变一对固定有根图由根处完整观测序列确定的渐近可区分性。"
         }
       },
+      "review": {
+        "boundary_cases": "The source model excludes noise zero and one. Time zero belongs to the prefix. An isolated vertex has no uniform neighbor choice in the given model.",
+        "correspondence": {
+          "conclusion": "An interior noise value witnessing distinguishability implies that the fixed pair is distinguishable at every interior noise value.",
+          "correspondence": "The indicator of the first decision set gives the binary test. Conversely a binary rule gives two disjoint decision sets. Event inclusion and the union bound relate joint success to the two marginal successes.",
+          "definitions": "Section One defines fair initial and new opinions, Bernoulli refresh, uniform copying, and distinguishability by asymptotically successful classification from the root histories.",
+          "hypotheses": "The two fixed rooted graphs are connected and have finite nonempty neighbor sets. Both run the discrete time model at one common interior noise value in each comparison.",
+          "reviewer": "site-review-cNoRm6F01r_6dD_av3nBRdXXJ4ZmhZh9uUhvLWnVOms",
+          "scope": "The target is the independent noise variation question on page thirty-three. It uses the complete root history and admits finite as well as infinite locally finite graphs.",
+          "source_statement": "Section Seven, subsection One, asks whether distinguishability at some noise value implies distinguishability for all noise values for the same rooted pair."
+        },
+        "dependencies": "The target uses Mathlib graph, measure and filter definitions. Theorem Two dot One provides a sufficient repetition statistic criterion at fixed noise, and Theorem Six dot One gives complete bipartite examples motivating the open question.",
+        "domains": "The roots lie in their respective vertex types. Time is discrete from zero, opinions and decisions are binary, and the shared noise lies strictly between zero and one.",
+        "evidence": {
+          "audit_sha256": "d6133efc00221b355532a9d91b3aaf2ba98bea136361280d709fb52a3edf8f04",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10b6e3593c55c44533632373c8366a6d62e6b0390b442e8dad472b615e07bb74"
+        },
+        "nonvacuity": "The finite nonempty neighbor sets and Bernoulli laws define model inputs for all admissible graphs. Theorem One dot One provides complete graph instances for which distinguishability holds.",
+        "preparer": "site-publication-4246f0b4efa83cb574e92712b70475a07f0a02c2",
+        "reviewer": "site-review-cNoRm6F01r_6dD_av3nBRdXXJ4ZmhZh9uUhvLWnVOms",
+        "source_sha256": "d13ac4a297c6528e2fd6fbf3ad585022c5c093f59a1819d2542619414b1686f7",
+        "target_digest": "a4b243ee695fb7d3d7a5848a2aa6957666a987e7f133d8b5c00da742e517af84"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "4246f0b4efa83cb574e92712b70475a07f0a02c2",
         "sha256": "d13ac4a297c6528e2fd6fbf3ad585022c5c093f59a1819d2542619414b1686f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a4b243ee695fb7d3d7a5848a2aa6957666a987e7f133d8b5c00da742e517af84"
     }
   }

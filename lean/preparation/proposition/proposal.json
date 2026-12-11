@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graphs are connected, locally finite simple graphs, finite or infinite, with at least one neighbor at every vertex. The root in each graph is fixed.",
+      "id": "rooted-graph-domain",
+      "lean_fragment": "    ∀ (V₁ V₂ : Type) (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂)\n      (locallyFinite₁ : G₁.LocallyFinite) (locallyFinite₂ : G₂.LocallyFinite),\n      G₁.Connected → G₂.Connected →\n      ∀ (hasNeighbor₁ : ∀ v, ∃ w, G₁.Adj v w) (hasNeighbor₂ : ∀ v, ∃ w, G₂.Adj v w)\n        (u₁ : V₁) (u₂ : V₂),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At time $0$, all vertices have independent $\\operatorname{Bernoulli}(1/2)$ opinions.",
+      "id": "initial-opinions",
+      "lean_fragment": "    let fair : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩\n    let laws : (i : NoisyVoterObservationInput V) →\n        {μ : Measure (noisyVoterObservationValue G i) // IsProbabilityMeasure μ} := fun\n      | .initial _ => ⟨bernoulliMeasure true false fair, instIsProbabilityMeasureBernoulliMeasure⟩\n      | .fresh _ _ => ⟨bernoulliMeasure true false fair, instIsProbabilityMeasureBernoulliMeasure⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each subsequent integer time, every vertex uses an independent $\\operatorname{Bernoulli}(\\varepsilon)$ refresh indicator. On refresh it takes a new fair bit. Otherwise it chooses a uniformly random neighbor and copies that neighbor's opinion at the preceding time.",
+      "id": "refresh-and-uniform-copy",
+      "lean_fragment": "      | .fresh _ _ => ⟨bernoulliMeasure true false fair, instIsProbabilityMeasureBernoulliMeasure⟩\n      | .refresh _ _ => ⟨bernoulliMeasure true false ε, instIsProbabilityMeasureBernoulliMeasure⟩\n      | .choice _ v => by\n          letI : Nonempty (G.neighborSet v) := ⟨⟨(hasNeighbor v).choose, (hasNeighbor v).choose_spec⟩⟩\n          let α := G.neighborSet v\n          let uniform : PMF α := PMF.ofFintype (fun _ => (Fintype.card α : ℝ≥0∞)⁻¹) (by\n            rw [Finset.sum_const, nsmul_eq_mul]\n            exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)\n              (ENNReal.natCast_ne_top _))\n          exact ⟨uniform.toMeasure, by infer_instance⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial opinions, refresh indicators, fresh bits and neighbor choices are mutually independent inputs across vertices and times. Updates are simultaneous.",
+      "id": "independent-synchronous-inputs",
+      "lean_fragment": "    let marginal (i : NoisyVoterObservationInput V) := (laws i).val\n    letI : ∀ i, IsProbabilityMeasure (marginal i) := fun i => (laws i).property\n    let Ω := (i : NoisyVoterObservationInput V) → noisyVoterObservationValue G i\n    let opinion : ℕ → V → Ω → Bool :=\n      Nat.rec (motive := fun _ => V → Ω → Bool) (fun v x => x (.initial v)) (fun t previous v x =>\n        if x (.refresh (t + 1) v) then x (.fresh (t + 1) v)\n        else previous (x (.choice (t + 1) v)).val x)\n    exact (Measure.infinitePi marginal) {x : Ω | test (fun i => opinion i.val u x) = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair is distinguishable at $\\varepsilon$ if there are tests $\\phi_t:\\{0,1\\}^{t+1}\\to\\{0,1\\}$ depending on the full observation histories through time $t$, with output $1$ selecting the first graph, such that",
+      "id": "common-test-on-full-prefix",
+      "lean_fragment": "        let distinguishable (ε : unitInterval) : Prop :=\n          ∃ test : (t : ℕ) → (Fin (t + 1) → Bool) → Bool,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\mathbb P_{1,\\varepsilon}\\bigl(\\phi_t(X_0^{(1,\\varepsilon)},\\ldots,X_t^{(1,\\varepsilon)})=1\\bigr)&\\longrightarrow 1,\\\\\n\\mathbb P_{2,\\varepsilon}\\bigl(\\phi_t(X_0^{(2,\\varepsilon)},\\ldots,X_t^{(2,\\varepsilon)})=1\\bigr)&\\longrightarrow 0\n\\end{aligned}\n\\qquad\\text{as }t\\to\\infty.\n$$",
+      "id": "acceptance-limits",
+      "lean_fragment": "          ∃ test : (t : ℕ) → (Fin (t + 1) → Bool) → Bool,\n            Tendsto (fun t => acceptanceProbability V₁ G₁ locallyFinite₁ hasNeighbor₁ u₁ ε t (test t))\n              atTop (𝓝 1) ∧\n            Tendsto (fun t => acceptanceProbability V₂ G₂ locallyFinite₂ hasNeighbor₂ u₂ ε t (test t))\n              atTop (𝓝 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If this pair is distinguishable at some $\\varepsilon_0\\in(0,1)$, must the same pair be distinguishable at every $\\varepsilon\\in(0,1)$? The sequence of tests may depend on the pair and on $\\varepsilon$.",
+      "id": "some-noise-implies-every-noise",
+      "lean_fragment": "        (∃ ε : unitInterval, 0 < (ε : ℝ) ∧ (ε : ℝ) < 1 ∧ distinguishable ε) →\n          ∀ ε : unitInterval, 0 < (ε : ℝ) → (ε : ℝ) < 1 → distinguishable ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4246f0b4efa83cb574e92712b70475a07f0a02c2",
+  "reading": {
+    "en": {
+      "contribution": "The target describes the discrete time model with independent inputs and expresses distinguishability through one shared binary test at each observation horizon. For each fixed rooted pair it asks whether one working interior noise level guarantees distinguishability at every interior noise level.",
+      "credit": "Itai Benjamini, Hagai Helman Tov and Maksim Zhukovskii posed this question in Section Seven, subsection One, on page thirty-three of the second arXiv version. Section One introduces their model and the definition used in the question.",
+      "motivation": "The authors found complete bipartite examples where repetition frequencies did not separate the graphs at certain noise levels, while tests using the full observations still could. They asked whether distinguishability persists when the common noise level changes.",
+      "statement": "Fix two rooted graphs $(G_1,u_1)$ and $(G_2,u_2)$ as in the assumptions. For a common noise parameter $\\varepsilon\\in(0,1)$, write $\\mathbb P_{j,\\varepsilon}$ for the law of the noisy voter model on $G_j$ and $X_i^{(j,\\varepsilon)}$ for the opinion observed at $u_j$ at time $i$.\n\nThe pair is distinguishable at $\\varepsilon$ if there are tests $\\phi_t:\\{0,1\\}^{t+1}\\to\\{0,1\\}$ depending on the full observation histories through time $t$, with output $1$ selecting the first graph, such that\n$$\n\\begin{aligned}\n\\mathbb P_{1,\\varepsilon}\\bigl(\\phi_t(X_0^{(1,\\varepsilon)},\\ldots,X_t^{(1,\\varepsilon)})=1\\bigr)&\\longrightarrow 1,\\\\\n\\mathbb P_{2,\\varepsilon}\\bigl(\\phi_t(X_0^{(2,\\varepsilon)},\\ldots,X_t^{(2,\\varepsilon)})=1\\bigr)&\\longrightarrow 0\n\\end{aligned}\n\\qquad\\text{as }t\\to\\infty.\n$$\n\nIf this pair is distinguishable at some $\\varepsilon_0\\in(0,1)$, must the same pair be distinguishable at every $\\varepsilon\\in(0,1)$? The sequence of tests may depend on the pair and on $\\varepsilon$.",
+      "title": "Does noisy voter distinguishability at one noise level imply distinguishability at every level?"
+    },
+    "zh": {
+      "contribution": "形式化给出使用独立输入的离散时间带噪声投票模型，并用每个观测时段共用的一个二元检验刻画可区分性。对每个固定的有根图对，命题询问在零与一之间有一个噪声水平可行，是否足以保证这个区间内的每个水平都可行。",
+      "credit": "本题由 Itai Benjamini、Hagai Helman Tov 和 Maksim Zhukovskii 提出，见 arXiv 第二版第三十三页第七节第一小节。模型和可区分性定义见同版第二页第一节。",
+      "motivation": "作者发现，对某些完全二部图和噪声水平，重复频率无法区分两图，而使用完整观测的检验仍能区分。于是他们追问，改变两图共用的噪声水平后，可区分性是否仍成立。",
+      "statement": "固定满足下述假设的两个有根图 $(G_1,u_1)$ 和 $(G_2,u_2)$。对两图使用同一个噪声参数 $\\varepsilon\\in(0,1)$。记 $\\mathbb P_{j,\\varepsilon}$ 为 $G_j$ 上带噪声投票模型的概率律，记 $X_i^{(j,\\varepsilon)}$ 为时刻 $i$ 在根 $u_j$ 处观测到的意见。\n\n若存在检验序列 $\\phi_t:\\{0,1\\}^{t+1}\\to\\{0,1\\}$，每个检验可使用截至时刻 $t$ 的完整观测，且输出 $1$ 表示选择第一张图，并满足\n$$\n\\begin{aligned}\n\\mathbb P_{1,\\varepsilon}\\bigl(\\phi_t(X_0^{(1,\\varepsilon)},\\ldots,X_t^{(1,\\varepsilon)})=1\\bigr)&\\longrightarrow 1,\\\\\n\\mathbb P_{2,\\varepsilon}\\bigl(\\phi_t(X_0^{(2,\\varepsilon)},\\ldots,X_t^{(2,\\varepsilon)})=1\\bigr)&\\longrightarrow 0\n\\end{aligned}\n\\qquad(t\\to\\infty),\n$$\n则称该图对在 $\\varepsilon$ 下可区分。\n\n若这对有根图在某个 $\\varepsilon_0\\in(0,1)$ 下可区分，那么同一对有根图是否在每个 $\\varepsilon\\in(0,1)$ 下均可区分？检验序列可依赖于图对和 $\\varepsilon$。",
+      "title": "在一种噪声水平下可区分的图对，在所有噪声水平下都可区分吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055325-DE99-NoisyVoterDistinguishabilityAtEveryNoiseLevel",
+  "review_scope": {
+    "boundary_cases": "The source model excludes noise zero and one. Time zero belongs to the prefix. An isolated vertex has no uniform neighbor choice in the given model.",
+    "correspondence": {
+      "conclusion": "An interior noise value witnessing distinguishability implies that the fixed pair is distinguishable at every interior noise value.",
+      "correspondence": "The indicator of the first decision set gives the binary test. Conversely a binary rule gives two disjoint decision sets. Event inclusion and the union bound relate joint success to the two marginal successes.",
+      "definitions": "Section One defines fair initial and new opinions, Bernoulli refresh, uniform copying, and distinguishability by asymptotically successful classification from the root histories.",
+      "hypotheses": "The two fixed rooted graphs are connected and have finite nonempty neighbor sets. Both run the discrete time model at one common interior noise value in each comparison.",
+      "reviewer": "site-review-cNoRm6F01r_6dD_av3nBRdXXJ4ZmhZh9uUhvLWnVOms",
+      "scope": "The target is the independent noise variation question on page thirty-three. It uses the complete root history and admits finite as well as infinite locally finite graphs.",
+      "source_statement": "Section Seven, subsection One, asks whether distinguishability at some noise value implies distinguishability for all noise values for the same rooted pair."
+    },
+    "dependencies": "The target uses Mathlib graph, measure and filter definitions. Theorem Two dot One provides a sufficient repetition statistic criterion at fixed noise, and Theorem Six dot One gives complete bipartite examples motivating the open question.",
+    "domains": "The roots lie in their respective vertex types. Time is discrete from zero, opinions and decisions are binary, and the shared noise lies strictly between zero and one.",
+    "nonvacuity": "The finite nonempty neighbor sets and Bernoulli laws define model inputs for all admissible graphs. Theorem One dot One provides complete graph instances for which distinguishability holds.",
+    "preparer": "site-publication-4246f0b4efa83cb574e92712b70475a07f0a02c2",
+    "reviewer": "site-review-cNoRm6F01r_6dD_av3nBRdXXJ4ZmhZh9uUhvLWnVOms",
+    "source_sha256": "d13ac4a297c6528e2fd6fbf3ad585022c5c093f59a1819d2542619414b1686f7",
+    "target_digest": "a4b243ee695fb7d3d7a5848a2aa6957666a987e7f133d8b5c00da742e517af84"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Hagai Helman Tov",
+      "Maksim Zhukovskii"
+    ],
+    "locator": "Section Seven, subsection One, the question about changing the noise level on page thirty-three of the second arXiv version. The model and the definition of distinguishability are in Section One on page two.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Helman Tov and Zhukovskii posed the question in their discussion of the noisy voter model.",
+    "revision": "4246f0b4efa83cb574e92712b70475a07f0a02c2",
+    "sha256": "d13ac4a297c6528e2fd6fbf3ad585022c5c093f59a1819d2542619414b1686f7"
+  },
+  "source_digest": "d13ac4a297c6528e2fd6fbf3ad585022c5c093f59a1819d2542619414b1686f7",
+  "sources": {
+    "README.md": {
+      "sha256": "d13ac4a297c6528e2fd6fbf3ad585022c5c093f59a1819d2542619414b1686f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Probability.Distributions.Uniform\nimport Mathlib.Probability.Independence.InfinitePi\n\nopen Filter MeasureTheory ProbabilityTheory\nopen scoped ENNReal Topology\n\ninductive NoisyVoterObservationInput (V : Type)\n  | initial : V → NoisyVoterObservationInput V\n  | fresh : ℕ → V → NoisyVoterObservationInput V\n  | refresh : ℕ → V → NoisyVoterObservationInput V\n  | choice : ℕ → V → NoisyVoterObservationInput V\n\nabbrev noisyVoterObservationValue {V : Type} (G : SimpleGraph V) :\n    NoisyVoterObservationInput V → Type\n  | .initial _ => Bool\n  | .fresh _ _ => Bool\n  | .refresh _ _ => Bool\n  | .choice _ v => ↥(G.neighborSet v)\n\nprivate instance noisyVoterObservationNeighborMeasurable {V : Type}\n    (G : SimpleGraph V) (v : V) : MeasurableSpace ↥(G.neighborSet v) := ⊤\n\nprivate instance noisyVoterObservationMeasurable {V : Type} (G : SimpleGraph V) :\n    (i : NoisyVoterObservationInput V) → MeasurableSpace (noisyVoterObservationValue G i)\n  | .initial _ => Bool.instMeasurableSpace\n  | .fresh _ _ => Bool.instMeasurableSpace\n  | .refresh _ _ => Bool.instMeasurableSpace\n  | .choice _ v => noisyVoterObservationNeighborMeasurable G v\n\nprivate instance noisyVoterObservationSingleton {V : Type} (G : SimpleGraph V) :\n    (i : NoisyVoterObservationInput V) → MeasurableSingletonClass (noisyVoterObservationValue G i)\n  | .initial _ => Bool.instMeasurableSingletonClass\n  | .fresh _ _ => Bool.instMeasurableSingletonClass\n  | .refresh _ _ => Bool.instMeasurableSingletonClass\n  | .choice _ v => by\n      change @MeasurableSingletonClass (G.neighborSet v) ⊤\n      infer_instance\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let acceptanceProbability (V : Type) (G : SimpleGraph V)\n      (locallyFinite : G.LocallyFinite) (hasNeighbor : ∀ v, ∃ w, G.Adj v w)\n      (u : V) (ε : unitInterval) (t : ℕ) (test : (Fin (t + 1) → Bool) → Bool) : ℝ≥0∞ := by\n    letI : G.LocallyFinite := locallyFinite\n    let fair : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩\n    let laws : (i : NoisyVoterObservationInput V) →\n        {μ : Measure (noisyVoterObservationValue G i) // IsProbabilityMeasure μ} := fun\n      | .initial _ => ⟨bernoulliMeasure true false fair, instIsProbabilityMeasureBernoulliMeasure⟩\n      | .fresh _ _ => ⟨bernoulliMeasure true false fair, instIsProbabilityMeasureBernoulliMeasure⟩\n      | .refresh _ _ => ⟨bernoulliMeasure true false ε, instIsProbabilityMeasureBernoulliMeasure⟩\n      | .choice _ v => by\n          letI : Nonempty (G.neighborSet v) := ⟨⟨(hasNeighbor v).choose, (hasNeighbor v).choose_spec⟩⟩\n          let α := G.neighborSet v\n          let uniform : PMF α := PMF.ofFintype (fun _ => (Fintype.card α : ℝ≥0∞)⁻¹) (by\n            rw [Finset.sum_const, nsmul_eq_mul]\n            exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)\n              (ENNReal.natCast_ne_top _))\n          exact ⟨uniform.toMeasure, by infer_instance⟩\n    let marginal (i : NoisyVoterObservationInput V) := (laws i).val\n    letI : ∀ i, IsProbabilityMeasure (marginal i) := fun i => (laws i).property\n    let Ω := (i : NoisyVoterObservationInput V) → noisyVoterObservationValue G i\n    let opinion : ℕ → V → Ω → Bool :=\n      Nat.rec (motive := fun _ => V → Ω → Bool) (fun v x => x (.initial v)) (fun t previous v x =>\n        if x (.refresh (t + 1) v) then x (.fresh (t + 1) v)\n        else previous (x (.choice (t + 1) v)).val x)\n    exact (Measure.infinitePi marginal) {x : Ω | test (fun i => opinion i.val u x) = true}\n  exact\n    ∀ (V₁ V₂ : Type) (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂)\n      (locallyFinite₁ : G₁.LocallyFinite) (locallyFinite₂ : G₂.LocallyFinite),\n      G₁.Connected → G₂.Connected →\n      ∀ (hasNeighbor₁ : ∀ v, ∃ w, G₁.Adj v w) (hasNeighbor₂ : ∀ v, ∃ w, G₂.Adj v w)\n        (u₁ : V₁) (u₂ : V₂),\n        let distinguishable (ε : unitInterval) : Prop :=\n          ∃ test : (t : ℕ) → (Fin (t + 1) → Bool) → Bool,\n            Tendsto (fun t => acceptanceProbability V₁ G₁ locallyFinite₁ hasNeighbor₁ u₁ ε t (test t))\n              atTop (𝓝 1) ∧\n            Tendsto (fun t => acceptanceProbability V₂ G₂ locallyFinite₂ hasNeighbor₂ u₂ ε t (test t))\n              atTop (𝓝 0)\n        (∃ ε : unitInterval, 0 < (ε : ℝ) ∧ (ε : ℝ) < 1 ∧ distinguishable ε) →\n          ∀ ε : unitInterval, 0 < (ε : ℝ) → (ε : ℝ) < 1 → distinguishable ε\n",
+    "state": "preparing",
+    "target_digest": "a4b243ee695fb7d3d7a5848a2aa6957666a987e7f133d8b5c00da742e517af84"
+  },
+  "target_id": "proposition"
+}

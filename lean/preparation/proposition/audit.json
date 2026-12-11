@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The same domain includes finite graphs and infinite locally finite graphs. An isolated singleton has no copying law.",
+      "clause": "rooted-graph-domain",
+      "conclusion": "The implication applies to the fixed rooted pair formed by these universal choices.",
+      "definitions": "A root is a chosen vertex of a simple graph and a copying choice is an element of its neighbor set.",
+      "dependencies": "Mathlib supplies simple graphs, connectivity, adjacency and locally finite neighbor sets.",
+      "hypotheses": "Both graphs are connected and each vertex has a finite nonempty neighbor set for the prescribed uniform law.",
+      "nonvacuity": "Rooted cycles and rooted integer lattices give instances of the model specified on page two.",
+      "quantifiers": "The graph types, graphs and roots are universally quantified before the distinguishability implication.",
+      "scope_and_credit": "Section One defines the rooted model and explicitly includes graphs that may be infinite.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first observation is already defined at time zero and uses the fair initial marginal.",
+      "clause": "initial-opinions",
+      "conclusion": "The opinion recursion reads the initial input at time zero and uses it in the first entries of the tests.",
+      "definitions": "A fair Bernoulli law on Bool places half its mass on true and half on false.",
+      "dependencies": "The initial marginal uses Mathlib Bernoulli measures and the product construction supplies independence.",
+      "hypotheses": "The two root observation laws each start their own model from the fair input family.",
+      "nonvacuity": "The fair Bernoulli law exists at every vertex, so the initial observation always has a probability law.",
+      "quantifiers": "There is a separate initial coordinate for each vertex of each rooted graph.",
+      "scope_and_credit": "Section One on page two explicitly states the initial time and the Bernoulli one-half law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first update reads time zero. A degree-one neighbor choice has probability one and remains admissible.",
+      "clause": "refresh-and-uniform-copy",
+      "conclusion": "A successful refresh chooses the new fair opinion. The complementary branch reads the selected neighbor at the preceding time.",
+      "definitions": "The refresh indicator has success probability equal to the noise, and each neighbor receives equal probability mass.",
+      "dependencies": "The laws use Bernoulli measures, a finite probability mass function and the cardinality of the neighbor subtype.",
+      "hypotheses": "Local finiteness and a neighbor at each vertex supply the finite nonempty type used by the uniform mass function.",
+      "nonvacuity": "At each permitted noise value both update branches have positive probability and the neighbor masses sum to one.",
+      "quantifiers": "Every positive update time and every vertex have their own new opinion, refresh and neighbor inputs.",
+      "scope_and_credit": "The update cases and both laws reproduce the displayed recursion in Section One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial layer uses only initial coordinates. The same recursion operates on finite and infinite locally finite graphs.",
+      "clause": "independent-synchronous-inputs",
+      "conclusion": "Every vertex updating at a given time reads the preceding layer on the copy branch, giving simultaneous updates.",
+      "definitions": "The natural number recursion forms a complete opinion layer from the preceding opinion layer and the current input coordinates.",
+      "dependencies": "Mathlib supplies the product measure, and the discrete coordinate spaces support measurable finite history events.",
+      "hypotheses": "The coordinate probability laws provide the independent randomness prescribed for each graph separately.",
+      "nonvacuity": "At any fixed horizon, the finite neighbor sets give a finite collection of coordinates sufficient for the root history.",
+      "quantifiers": "The product law is indexed by all initial vertices and all time and vertex coordinates of the three update types.",
+      "scope_and_credit": "Section One uses synchronous updates in discrete time. Section Seven, subsection Four separately asks about continuous time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At horizon zero the history still has one observation. Section Six treats that horizon explicitly.",
+      "clause": "common-test-on-full-prefix",
+      "conclusion": "The probability of output true under each measure is the chance that the test selects the first graph.",
+      "definitions": "The test domain consists of Bool histories indexed by times zero through the horizon, and its output is a Bool.",
+      "dependencies": "The finite index type represents the complete prefix, and the evaluation of the opinion recursion supplies its bits.",
+      "hypotheses": "Each test receives the full observed prefix of its rooted graph at the common noise value.",
+      "nonvacuity": "Binary tests exist on each finite prefix. The limit conditions supply the substantive requirement on them.",
+      "quantifiers": "At each fixed noise value, one existential family supplies a single shared test for both laws at each horizon.",
+      "scope_and_credit": "The common statistic and separate decision sets in Section One admit this binary test formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every event has probability between zero and one, so these finite limits agree with the usual real probability limits.",
+      "clause": "acceptance-limits",
+      "conclusion": "Acceptance tends to one on the first law and zero on the second. Event inclusion and the union bound equate convergence of joint success to one with convergence of both marginal successes to one.",
+      "definitions": "The success event for the first law is output true, while success for the second law is output false.",
+      "dependencies": "The two tendsto clauses use the natural number atTop filter and neighborhoods of one and zero in extended nonnegative reals.",
+      "hypotheses": "For a fixed horizon both probabilities come from the same decision rule applied to the corresponding root history.",
+      "nonvacuity": "Opposite acceptance limits require genuine separation by the histories. Section One gives successful examples among complete graphs.",
+      "quantifiers": "The same family of tests is used in the two marginal limits as natural observation horizons tend to infinity.",
+      "scope_and_credit": "Section One requires one statistic and disjoint success sets. Taking the indicator of its first success set gives the binary decision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequalities exclude noise zero and one. Both bounds are repeated for the universal noise quantifier.",
+      "clause": "some-noise-implies-every-noise",
+      "conclusion": "The conclusion requires distinguishability at each interior noise for the same graph pair, with its own possible choice of test family.",
+      "definitions": "Distinguishability at each value is defined by the common test family with its two acceptance limits.",
+      "dependencies": "The unit interval subtype provides the Bernoulli parameter, and real strict inequalities recover the open interval of the question.",
+      "hypotheses": "The premise requires a single witness strictly between zero and one, with that noise shared by both graph laws.",
+      "nonvacuity": "The premise can hold for rooted graphs of different complete graph sizes, as illustrated by Theorem One dot One.",
+      "quantifiers": "For a fixed pair, existence of one permitted noise value is the premise, and the conclusion quantifies every permitted noise value.",
+      "scope_and_credit": "Benjamini, Helman Tov and Zhukovskii ask this exact implication in Section Seven, subsection One, page thirty-three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10b6e3593c55c44533632373c8366a6d62e6b0390b442e8dad472b615e07bb74",
+  "repository": "lean4human/L4H-20261211-055325-DE99-NoisyVoterDistinguishabilityAtEveryNoiseLevel",
+  "reviewer_operation": "site-review-cNoRm6F01r_6dD_av3nBRdXXJ4ZmhZh9uUhvLWnVOms",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page two supplies the graph model, update laws and distinguishability definition. Its joint decision event tends to certainty exactly when the two correct marginal decision probabilities tend to certainty. This follows from event inclusion and the union bound, and an indicator of the first decision set gives the shared binary test. The observation indices run through the horizon, with time zero confirmed in the complete bipartite proof on page twenty-eight. Page thirty-three then asks about a fixed pair and changes only its common interior noise value. The target keeps the existential premise, the universal conclusion, and the complete history at each noise value. The recorded variance theorem concerns one graph and one fixed positive lag and belongs to the separate question on page six.",
+  "source_digest": "d13ac4a297c6528e2fd6fbf3ad585022c5c093f59a1819d2542619414b1686f7",
+  "target_id": "proposition"
+}
